@@ -2,6 +2,8 @@
 // Язык: ?lang=xx в адресе → сохранённый выбор → язык браузера → en.
 // Доступны только те языки, для которых на странице есть блок data-content.
 (function(){
+  // Название игры на языке страницы — как в App Store.
+  var NAMES = {ru:'Шпион', en:'Spy', es:'Espía', de:'Spion', fr:'Espion', it:'Spia', pt:'Espião', ja:'スパイ', zh:'谁是卧底', el:'Κατάσκοπος'};
   var buttons = document.querySelectorAll('.lang button');
   var available = [];
   document.querySelectorAll('[data-content]').forEach(function(el){ available.push(el.getAttribute('data-content')); });
@@ -19,6 +21,11 @@
       el.hidden = (el.getAttribute('data-content') !== lang);
     });
     buttons.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===lang); });
+    var name = NAMES[lang] || NAMES.en;
+    var brand = document.getElementById('brand-name');
+    if (brand) brand.textContent = name;
+    var h1 = document.querySelector('[data-content="' + lang + '"] h1');
+    if (h1) document.title = h1.textContent.trim() + ' — ' + name;
   }
   buttons.forEach(function(b){ b.addEventListener('click', function(){
     var l = b.getAttribute('data-lang'); set(l);
