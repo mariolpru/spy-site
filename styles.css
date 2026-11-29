@@ -13,7 +13,7 @@ body{
 .wrap{max-width:720px; margin:0 auto; padding:48px 24px 80px}
 header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; flex-wrap:wrap}
 .brand{display:flex; align-items:center; gap:12px; font-weight:600; font-size:18px}
-.app-icon{width:28px; height:28px; display:block; border-radius:7px; flex:0 0 auto}
+.app-icon{width:32px; height:32px; display:block; border-radius:7px; flex:0 0 auto}
 .lang{display:flex; flex-wrap:wrap; gap:4px; background:var(--surface); border-radius:18px; padding:4px}
 .lang button{
   border:0; background:transparent; color:var(--muted); font:inherit; font-size:14px;
