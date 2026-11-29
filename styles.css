@@ -14,10 +14,10 @@ body{
 header{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:8px; flex-wrap:wrap}
 .brand{display:flex; align-items:center; gap:12px; font-weight:600; font-size:18px}
 .app-icon{width:28px; height:28px; display:block; border-radius:7px; flex:0 0 auto}
-.lang{display:flex; gap:4px; background:var(--surface); border-radius:999px; padding:4px}
+.lang{display:flex; flex-wrap:wrap; gap:4px; background:var(--surface); border-radius:18px; padding:4px}
 .lang button{
   border:0; background:transparent; color:var(--muted); font:inherit; font-size:14px;
-  padding:6px 14px; border-radius:999px; cursor:pointer;
+  padding:6px 10px; border-radius:999px; cursor:pointer;
 }
 .lang button.active{background:var(--accent); color:#fff}
 h1{font-size:28px; margin:28px 0 4px; letter-spacing:-.02em}

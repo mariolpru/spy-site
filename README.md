@@ -5,4 +5,4 @@
 - [privacy.html](https://mariolpru.github.io/spy-site/privacy.html) — Privacy Policy
 - [support.html](https://mariolpru.github.io/spy-site/support.html) — Support
 
-Двуязычные (RU/EN). Статичные, без сбора данных. Контакт: mckrab@gmail.com
+Политика — на 10 языках (ru, en, es, de, fr, it, pt-BR, ja, zh-Hans, el), язык по ?lang=xx или языку браузера; поддержка — RU/EN. Статичные, без сбора данных. Контакт: mckrab@gmail.com

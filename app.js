@@ -1,16 +1,31 @@
-// Переключатель RU/EN, общий для всех страниц. По умолчанию — язык браузера.
+// Переключатель языков, общий для всех страниц.
+// Язык: ?lang=xx в адресе → сохранённый выбор → язык браузера → en.
+// Доступны только те языки, для которых на странице есть блок data-content.
 (function(){
   var buttons = document.querySelectorAll('.lang button');
+  var available = [];
+  document.querySelectorAll('[data-content]').forEach(function(el){ available.push(el.getAttribute('data-content')); });
+  buttons.forEach(function(b){ if (available.indexOf(b.getAttribute('data-lang')) < 0) b.hidden = true; });
+  function match(code){
+    if (!code) return null;
+    code = String(code).toLowerCase();
+    if (available.indexOf(code) >= 0) return code;
+    var base = code.split(/[-_]/)[0];
+    return available.indexOf(base) >= 0 ? base : null;
+  }
   function set(lang){
     document.documentElement.lang = lang;
     document.querySelectorAll('[data-content]').forEach(function(el){
       el.hidden = (el.getAttribute('data-content') !== lang);
     });
     buttons.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-lang')===lang); });
-    try{ localStorage.setItem('spy.lang', lang); }catch(e){}
   }
-  buttons.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-lang')); }); });
-  var saved; try{ saved = localStorage.getItem('spy.lang'); }catch(e){}
-  var initial = saved || ((navigator.language||'en').toLowerCase().indexOf('ru')===0 ? 'ru' : 'en');
-  set(initial);
+  buttons.forEach(function(b){ b.addEventListener('click', function(){
+    var l = b.getAttribute('data-lang'); set(l);
+    try{ localStorage.setItem('spy.lang', l); }catch(e){}
+  }); });
+  var param = null; try{ param = new URLSearchParams(location.search).get('lang'); }catch(e){}
+  var saved = null; try{ saved = localStorage.getItem('spy.lang'); }catch(e){}
+  var browser = (navigator.languages && navigator.languages[0]) || navigator.language;
+  set(match(param) || match(saved) || match(browser) || 'en');
 })();
